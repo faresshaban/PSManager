@@ -1,0 +1,64 @@
+<UserControl x:Class="PSManager.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft"
+             FontFamily="Segoe UI"
+             Loaded="OnLoaded">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="الإعدادات" Style="{StaticResource Heading}" Margin="4,0,4,8" />
+
+            <!-- تغيير كلمة السر -->
+            <Border Grid.Row="1" Style="{StaticResource CardBorder}" HorizontalAlignment="Right" Width="420">
+                <StackPanel>
+                    <TextBlock Text="تغيير كلمة السر" FontWeight="Bold" FontSize="16"
+                               Foreground="{StaticResource TextBrush}" Margin="0,0,0,8" />
+
+                    <TextBlock Text="كلمة السر الحالية" Foreground="{StaticResource TextBrush}" />
+                    <PasswordBox x:Name="CurrentPass" />
+                    <TextBlock Text="كلمة السر الجديدة" Foreground="{StaticResource TextBrush}" Margin="0,6,0,0" />
+                    <PasswordBox x:Name="NewPass" />
+                    <TextBlock Text="تأكيد كلمة السر الجديدة" Foreground="{StaticResource TextBrush}" Margin="0,6,0,0" />
+                    <PasswordBox x:Name="ConfirmPass" />
+
+                    <TextBlock x:Name="PassStatus" Margin="0,8,0,0" TextWrapping="Wrap" Visibility="Collapsed" />
+                    <Button Content="حفظ كلمة السر" Style="{StaticResource AccentButton}"
+                            HorizontalAlignment="Left" Margin="0,10,0,0" Click="OnChangePasswordClick" />
+                </StackPanel>
+            </Border>
+
+            <!-- إدارة المستخدمين (لصاحب المحل فقط) -->
+            <Border Grid.Row="2" x:Name="UsersCard" Style="{StaticResource CardBorder}"
+                    HorizontalAlignment="Right" Width="420">
+                <StackPanel>
+                    <TextBlock Text="إضافة مستخدم" FontWeight="Bold" FontSize="16"
+                               Foreground="{StaticResource TextBrush}" Margin="0,0,0,8" />
+
+                    <TextBlock Text="اسم المستخدم" Foreground="{StaticResource TextBrush}" />
+                    <TextBox x:Name="NewUserName" />
+                    <TextBlock Text="كلمة السر" Foreground="{StaticResource TextBrush}" Margin="0,6,0,0" />
+                    <PasswordBox x:Name="NewUserPass" />
+                    <TextBlock Text="الصلاحية" Foreground="{StaticResource TextBrush}" Margin="0,6,0,0" />
+                    <ComboBox x:Name="RoleBox" SelectedIndex="1">
+                        <ComboBoxItem Content="صاحب المحل (Owner)" />
+                        <ComboBoxItem Content="موظف (Staff)" />
+                    </ComboBox>
+
+                    <TextBlock x:Name="UserStatus" Margin="0,8,0,0" TextWrapping="Wrap" Visibility="Collapsed" />
+                    <Button Content="إضافة المستخدم" Style="{StaticResource AccentButton}"
+                            HorizontalAlignment="Left" Margin="0,10,0,0" Click="OnAddUserClick" />
+
+                    <TextBlock Text="المستخدمين الحاليين:" FontWeight="SemiBold"
+                               Foreground="{StaticResource TextBrush}" Margin="0,14,0,4" />
+                    <StackPanel x:Name="UsersList" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

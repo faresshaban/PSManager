@@ -1,0 +1,55 @@
+<Window x:Class="PSManager.App.Windows.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:PSManager.App.Views"
+        Title="PS Manager - إدارة المحل"
+        Height="720" Width="1180"
+        WindowStartupLocation="CenterScreen"
+        FlowDirection="RightToLeft"
+        FontFamily="Segoe UI"
+        Background="{StaticResource BackgroundBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- شريط علوي -->
+        <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}" Padding="20,12">
+            <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="🎮" FontSize="22" VerticalAlignment="Center" />
+                    <TextBlock Text="PS Manager" FontSize="20" FontWeight="Bold"
+                               Foreground="White" Margin="8,0,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                    <TextBlock x:Name="UserText" Foreground="White" VerticalAlignment="Center"
+                               Margin="0,0,12,0" />
+                    <Button Content="خروج" Style="{StaticResource GhostButton}"
+                            Foreground="White" Click="OnLogoutClick" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <TabControl Grid.Row="1" Margin="8" Background="Transparent" BorderThickness="0">
+            <TabItem Header="الجلسات">
+                <views:SessionsView x:Name="SessionsTab" />
+            </TabItem>
+            <TabItem Header="الأجهزة">
+                <views:DevicesView x:Name="DevicesTab" />
+            </TabItem>
+            <TabItem Header="المنيو">
+                <views:MenuView x:Name="MenuTab" />
+            </TabItem>
+            <TabItem Header="الأسعار">
+                <views:PricesView x:Name="PricesTab" />
+            </TabItem>
+            <TabItem Header="السجل">
+                <views:HistoryView x:Name="HistoryTab" />
+            </TabItem>
+            <TabItem Header="الإعدادات">
+                <views:SettingsView x:Name="SettingsTab" />
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
