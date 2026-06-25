@@ -42,7 +42,7 @@ public partial class App : Application
                 MainWindow = main;
                 main.Show();
                 // من دلوقتي التطبيق يقفل لما النافذة الرئيسية تتقفل.
-                ShutdownMode = ShutdownMode.OnLastWindowClose;
+                ShutdownMode = ShutdownMode.OnMainWindowClose;
             }
             else
             {
@@ -59,9 +59,17 @@ public partial class App : Application
     {
         DispatcherUnhandledException += (_, args) =>
         {
-            AppLogger.Error("DispatcherUnhandledException", args.Exception);
-            ShowError("حصل خطأ غير متوقع", args.Exception);
+            // نمنع انهيار التطبيق ونسجّل الخطأ، حتى لو فشل عرض الرسالة نفسه.
             args.Handled = true;
+            AppLogger.Error("DispatcherUnhandledException", args.Exception);
+            try
+            {
+                ShowError("حصل خطأ غير متوقع", args.Exception);
+            }
+            catch (Exception showEx)
+            {
+                AppLogger.Error("ShowError failed", showEx);
+            }
         };
 
         AppDomain.CurrentDomain.UnhandledException += (_, args) =>
