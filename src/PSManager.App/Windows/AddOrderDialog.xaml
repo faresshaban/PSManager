@@ -1,0 +1,43 @@
+<Window x:Class="PSManager.App.Windows.AddOrderDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="إضافة طلب"
+        Height="430" Width="380"
+        WindowStartupLocation="CenterOwner"
+        FlowDirection="RightToLeft"
+        FontFamily="Segoe UI"
+        ResizeMode="NoResize"
+        Background="{StaticResource BackgroundBrush}">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="إضافة مشروب / طلب" Style="{StaticResource Heading}" />
+
+        <StackPanel Grid.Row="1">
+            <TextBlock Text="الصنف" Foreground="{StaticResource TextBrush}" />
+            <ComboBox x:Name="ItemBox" SelectionChanged="OnItemChanged" />
+
+            <StackPanel x:Name="CustomPanel" Visibility="Collapsed" Margin="0,8,0,0">
+                <TextBlock Text="اسم الصنف" Foreground="{StaticResource TextBrush}" />
+                <TextBox x:Name="CustomNameBox" />
+                <TextBlock Text="السعر" Foreground="{StaticResource TextBrush}" Margin="0,6,0,0" />
+                <TextBox x:Name="CustomPriceBox" />
+            </StackPanel>
+
+            <TextBlock Text="الكمية" Foreground="{StaticResource TextBrush}" Margin="0,12,0,0" />
+            <TextBox x:Name="QuantityBox" Text="1" />
+
+            <TextBlock x:Name="ErrorText" Foreground="{StaticResource DangerBrush}"
+                       TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,12,0,0">
+            <Button Content="إلغاء" Style="{StaticResource GhostButton}" Click="OnCancel" />
+            <Button Content="إضافة" Style="{StaticResource AccentButton}" Click="OnConfirm" />
+        </StackPanel>
+    </Grid>
+</Window>

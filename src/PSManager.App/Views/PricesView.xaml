@@ -1,0 +1,53 @@
+<UserControl x:Class="PSManager.App.Views.PricesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft"
+             FontFamily="Segoe UI"
+             Loaded="OnLoaded">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="أسعار الساعة" Style="{StaticResource Heading}" Margin="4,0,4,8" />
+
+        <Border Grid.Row="1" Style="{StaticResource CardBorder}" HorizontalAlignment="Right" Width="420">
+            <StackPanel>
+                <TextBlock Text="السعر بالجنيه لكل ساعة حسب نوع الجهاز ونوع اللعب."
+                           Style="{StaticResource Muted}" Margin="0,0,0,12" />
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="140" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="PS4 - فردي" VerticalAlignment="Center" Foreground="{StaticResource TextBrush}" />
+                    <TextBox  Grid.Row="0" Grid.Column="1" x:Name="Ps4Single" />
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="PS4 - ملتي" VerticalAlignment="Center" Foreground="{StaticResource TextBrush}" />
+                    <TextBox  Grid.Row="1" Grid.Column="1" x:Name="Ps4Multi" />
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="PS5 - فردي" VerticalAlignment="Center" Foreground="{StaticResource TextBrush}" />
+                    <TextBox  Grid.Row="2" Grid.Column="1" x:Name="Ps5Single" />
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="PS5 - ملتي" VerticalAlignment="Center" Foreground="{StaticResource TextBrush}" />
+                    <TextBox  Grid.Row="3" Grid.Column="1" x:Name="Ps5Multi" />
+                </Grid>
+
+                <TextBlock x:Name="StatusText" Foreground="{StaticResource AccentBrush}"
+                           Margin="0,10,0,0" Visibility="Collapsed" />
+
+                <Button Content="حفظ الأسعار" Style="{StaticResource AccentButton}"
+                        HorizontalAlignment="Left" Margin="0,12,0,0" Click="OnSaveClick" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,67 @@
+<UserControl x:Class="PSManager.App.Views.HistoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft"
+             FontFamily="Segoe UI"
+             Loaded="OnLoaded">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="سجل اليوم" Style="{StaticResource Heading}" Margin="4,0,4,8" />
+
+        <Border Grid.Row="1" Style="{StaticResource CardBorder}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="اختر اليوم:" VerticalAlignment="Center"
+                           Foreground="{StaticResource TextBrush}" Margin="0,0,10,0" />
+                <DatePicker x:Name="DayPicker" Width="180" VerticalContentAlignment="Center" />
+                <Button Content="عرض" Click="OnLoadClick" Margin="10,0,0,0" />
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="2" Style="{StaticResource CardBorder}">
+            <WrapPanel>
+                <StackPanel Margin="0,0,28,0">
+                    <TextBlock Text="عدد الجلسات" Style="{StaticResource Muted}" />
+                    <TextBlock x:Name="CountText" FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextBrush}" Text="0" />
+                </StackPanel>
+                <StackPanel Margin="0,0,28,0">
+                    <TextBlock Text="إجمالي الوقت" Style="{StaticResource Muted}" />
+                    <TextBlock x:Name="TimeRevText" FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextBrush}" Text="0" />
+                </StackPanel>
+                <StackPanel Margin="0,0,28,0">
+                    <TextBlock Text="إجمالي المشروبات" Style="{StaticResource Muted}" />
+                    <TextBlock x:Name="OrdersRevText" FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextBrush}" Text="0" />
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="الإجمالي الكلي" Style="{StaticResource Muted}" />
+                    <TextBlock x:Name="TotalRevText" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" Text="0" />
+                </StackPanel>
+            </WrapPanel>
+        </Border>
+
+        <DataGrid Grid.Row="3" x:Name="Grid" Margin="8" AutoGenerateColumns="False"
+                  IsReadOnly="True" CanUserAddRows="False" HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal" RowHeight="34"
+                  Background="White" RowBackground="White" AlternatingRowBackground="#FFF8FAFC"
+                  BorderBrush="{StaticResource BorderBrush}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="الجهاز" Binding="{Binding DeviceName}" Width="*" />
+                <DataGridTextColumn Header="النوع" Binding="{Binding TypeText}" Width="Auto" />
+                <DataGridTextColumn Header="اللعب" Binding="{Binding ModeText}" Width="Auto" />
+                <DataGridTextColumn Header="البداية" Binding="{Binding StartText}" Width="Auto" />
+                <DataGridTextColumn Header="النهاية" Binding="{Binding EndText}" Width="Auto" />
+                <DataGridTextColumn Header="المدة" Binding="{Binding DurationText}" Width="Auto" />
+                <DataGridTextColumn Header="الطلبات" Binding="{Binding OrdersText}" Width="Auto" />
+                <DataGridTextColumn Header="حساب الوقت" Binding="{Binding TimeChargeText}" Width="Auto" />
+                <DataGridTextColumn Header="المشروبات" Binding="{Binding OrdersChargeText}" Width="Auto" />
+                <DataGridTextColumn Header="الإجمالي" Binding="{Binding TotalText}" Width="Auto" />
+                <DataGridTextColumn Header="الحالة" Binding="{Binding StatusText}" Width="Auto" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>
